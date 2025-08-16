@@ -1,0 +1,860 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Современное Портфолио с Минималистичным Дизайном</title>
+    <style>
+        /* Глобальные переменные для минималистичного дизайна (светлая тема, мягкие цвета) */
+        :root {
+            --primary-color: #3b82f6; /* Голубой */
+            --secondary-color: #1f2937; /* Тёмно-серый */
+            --background-light: #f9fafb; /* Светлый фон */
+            --background-white: #ffffff; /* Чистый белый */
+            --text-color: #111827; /* Тёмный текст */
+            --text-light: #6b7280; /* Светлый текст */
+            --accent-color: #f59e0b; /* Янтарный акцент */
+            --shadow-light: 0 4px 12px rgba(0,0,0,0.05);
+            --shadow-dark: 0 8px 24px rgba(0,0,0,0.1);
+            --transition: all 0.3s ease;
+        }
+
+        /* Сброс стилей и глобальные настройки */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Inter', sans-serif;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background-color: var(--background-light);
+            color: var(--text-color);
+            line-height: 1.7;
+            overflow-x: hidden;
+        }
+
+        /* Шрифты */
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap');
+
+        /* Навигация */
+        nav {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            background: var(--background-white);
+            box-shadow: var(--shadow-light);
+            z-index: 1000;
+            transition: var(--transition);
+        }
+
+        nav.scrolled {
+            background: rgba(255, 255, 255, 0.98);
+            backdrop-filter: blur(12px);
+        }
+
+        nav ul {
+            display: flex;
+            justify-content: center;
+            list-style: none;
+            padding: 1.5rem 0;
+        }
+
+        nav ul li {
+            margin: 0 2rem;
+        }
+
+        nav ul li a {
+            text-decoration: none;
+            color: var(--text-color);
+            font-weight: 500;
+            font-size: 1.1rem;
+            position: relative;
+            transition: var(--transition);
+        }
+
+        nav ul li a::after {
+            content: '';
+            position: absolute;
+            bottom: -4px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: var(--primary-color);
+            transition: var(--transition);
+        }
+
+        nav ul li a:hover::after {
+            width: 100%;
+        }
+
+        nav ul li a:hover {
+            color: var(--primary-color);
+        }
+
+        /* Герой-секция */
+        #hero {
+            height: 100vh;
+            background: linear-gradient(to bottom, var(--primary-color), var(--background-light));
+            color: var(--text-color);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 0 2rem;
+            position: relative;
+        }
+
+        #hero h1 {
+            font-size: 4rem;
+            margin-bottom: 1.5rem;
+            font-weight: 700;
+        }
+
+        #hero p {
+            font-size: 1.8rem;
+            margin-bottom: 3rem;
+            max-width: 900px;
+            color: var(--text-light);
+        }
+
+        #hero .cta-button {
+            padding: 1.2rem 3rem;
+            background: var(--accent-color);
+            color: var(--background-white);
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 1.2rem;
+            font-weight: 600;
+            transition: var(--transition);
+        }
+
+        #hero .cta-button:hover {
+            background: var(--primary-color);
+            transform: scale(1.05);
+        }
+
+        /* Общие стили для секций */
+        section {
+            padding: 8rem 2rem;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        section h2 {
+            font-size: 3rem;
+            margin-bottom: 2.5rem;
+            text-align: center;
+            font-weight: 600;
+            color: var(--secondary-color);
+        }
+
+        /* Секция "О себе" */
+        #about p {
+            max-width: 1000px;
+            margin: 0 auto 2rem;
+            font-size: 1.2rem;
+            color: var(--text-light);
+        }
+
+        .skills-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+            gap: 1.5rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .skill {
+            background: var(--background-white);
+            padding: 1rem 2rem;
+            border-radius: 8px;
+            font-weight: 500;
+            font-size: 1.1rem;
+            text-align: center;
+            transition: var(--transition);
+            box-shadow: var(--shadow-light);
+        }
+
+        .skill:hover {
+            background: var(--primary-color);
+            color: var(--background-white);
+            transform: translateY(-5px);
+        }
+
+        /* Секция "Услуги" */
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+
+        .service {
+            background: var(--background-white);
+            padding: 2rem;
+            border-radius: 12px;
+            box-shadow: var(--shadow-light);
+            transition: var(--transition);
+        }
+
+        .service:hover {
+            transform: translateY(-10px);
+            box-shadow: var(--shadow-dark);
+        }
+
+        .service h3 {
+            font-size: 1.6rem;
+            margin-bottom: 1rem;
+            color: var(--primary-color);
+        }
+
+        .service p {
+            font-size: 1.1rem;
+            color: var(--text-light);
+        }
+
+        /* Секция "Достижения" */
+        .achievements-list {
+            max-width: 1000px;
+            margin: 0 auto;
+            list-style: none;
+        }
+
+        .achievements-list li {
+            font-size: 1.2rem;
+            margin-bottom: 1rem;
+            padding-left: 2rem;
+            position: relative;
+        }
+
+        .achievements-list li::before {
+            content: '✓';
+            position: absolute;
+            left: 0;
+            color: var(--accent-color);
+        }
+
+        /* Секция "Проекты" */
+        .project-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 2rem;
+        }
+
+        .project {
+            background: var(--background-white);
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: var(--shadow-light);
+            transition: var(--transition);
+        }
+
+        .project:hover {
+            transform: translateY(-10px);
+            box-shadow: var(--shadow-dark);
+        }
+
+        .project img {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+            transition: var(--transition);
+        }
+
+        .project:hover img {
+            transform: scale(1.05);
+        }
+
+        .project-content {
+            padding: 1.5rem;
+        }
+
+        .project h3 {
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .project p {
+            font-size: 1rem;
+            margin-bottom: 1.5rem;
+            color: var(--text-light);
+        }
+
+        .project a {
+            text-decoration: none;
+            color: var(--primary-color);
+            font-weight: 600;
+            transition: var(--transition);
+        }
+
+        .project a:hover {
+            color: var(--accent-color);
+        }
+
+        /* Секция "Отзывы" */
+        .testimonials-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+
+        .testimonial {
+            background: var(--background-white);
+            padding: 1.5rem;
+            border-radius: 12px;
+            box-shadow: var(--shadow-light);
+            font-style: italic;
+            color: var(--text-light);
+        }
+
+        .testimonial p {
+            margin-bottom: 1rem;
+        }
+
+        .testimonial cite {
+            display: block;
+            font-weight: 600;
+            color: var(--primary-color);
+            font-style: normal;
+        }
+
+        /* Секция "Блог" */
+        .blog-posts {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 2rem;
+        }
+
+        .blog-post {
+            background: var(--background-white);
+            padding: 1.5rem;
+            border-radius: 12px;
+            box-shadow: var(--shadow-light);
+            transition: var(--transition);
+        }
+
+        .blog-post:hover {
+            transform: translateY(-10px);
+            box-shadow: var(--shadow-dark);
+        }
+
+        .blog-post h3 {
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .blog-post p {
+            font-size: 1rem;
+            color: var(--text-light);
+            margin-bottom: 1.5rem;
+        }
+
+        .blog-post a {
+            text-decoration: none;
+            color: var(--primary-color);
+            font-weight: 600;
+            transition: var(--transition);
+        }
+
+        .blog-post a:hover {
+            color: var(--accent-color);
+        }
+
+        /* Секция "Галерея" */
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .gallery-item {
+            position: relative;
+            overflow: hidden;
+            border-radius: 12px;
+            box-shadow: var(--shadow-light);
+        }
+
+        .gallery-item img {
+            width: 100%;
+            height: auto;
+            transition: var(--transition);
+        }
+
+        .gallery-item:hover img {
+            transform: scale(1.1);
+        }
+
+        .gallery-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(59, 130, 246, 0.7);
+            color: var(--background-white);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            opacity: 0;
+            transition: var(--transition);
+            font-size: 1.2rem;
+            font-weight: 600;
+        }
+
+        .gallery-item:hover .gallery-overlay {
+            opacity: 1;
+        }
+
+        /* Секция "FAQ" */
+        .faq-list {
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+
+        .faq-item {
+            margin-bottom: 2rem;
+        }
+
+        .faq-item h3 {
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+            color: var(--primary-color);
+        }
+
+        .faq-item p {
+            font-size: 1.1rem;
+            color: var(--text-light);
+        }
+
+        /* Секция "Контакты" */
+        .contact-form {
+            max-width: 700px;
+            margin: 0 auto;
+            display: flex;
+            flex-direction: column;
+            gap: 1.5rem;
+        }
+
+        .contact-form input, .contact-form textarea {
+            padding: 1.2rem;
+            border: 1px solid var(--text-light);
+            border-radius: 8px;
+            font-size: 1.1rem;
+            transition: var(--transition);
+        }
+
+        .contact-form input:focus, .contact-form textarea:focus {
+            outline: none;
+            border-color: var(--primary-color);
+            box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.1);
+        }
+
+        .contact-form textarea {
+            resize: vertical;
+            min-height: 150px;
+        }
+
+        .contact-form button {
+            padding: 1.2rem;
+            background: var(--primary-color);
+            color: var(--background-white);
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 1.2rem;
+            font-weight: 600;
+            transition: var(--transition);
+        }
+
+        .contact-form button:hover {
+            background: var(--accent-color);
+            transform: scale(1.05);
+        }
+
+        /* Футер */
+        footer {
+            background: var(--secondary-color);
+            color: var(--background-white);
+            text-align: center;
+            padding: 3rem 0;
+        }
+
+        footer p {
+            font-size: 1.1rem;
+            margin-bottom: 2rem;
+        }
+
+        .social-links {
+            display: flex;
+            justify-content: center;
+            gap: 2rem;
+        }
+
+        .social-links a {
+            color: var(--background-white);
+            font-size: 1.8rem;
+            transition: var(--transition);
+        }
+
+        .social-links a:hover {
+            color: var(--primary-color);
+            transform: scale(1.2);
+        }
+
+        /* Адаптивный дизайн */
+        @media (max-width: 1200px) {
+            #hero h1 {
+                font-size: 3.5rem;
+            }
+
+            #hero p {
+                font-size: 1.6rem;
+            }
+        }
+
+        @media (max-width: 768px) {
+            nav ul {
+                flex-direction: column;
+                gap: 1.5rem;
+            }
+
+            section h2 {
+                font-size: 2.5rem;
+            }
+
+            .skills-container, .services-grid, .project-grid, .testimonials-grid, .blog-posts, .gallery-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 480px) {
+            #hero h1 {
+                font-size: 2.5rem;
+            }
+
+            #hero .cta-button {
+                padding: 1rem 2rem;
+                font-size: 1rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Навигация -->
+    <nav>
+        <ul>
+            <li><a href="#hero">Главная</a></li>
+            <li><a href="#about">Обо мне</a></li>
+            <li><a href="#services">Услуги</a></li>
+            <li><a href="#achievements">Достижения</a></li>
+            <li><a href="#projects">Проекты</a></li>
+            <li><a href="#testimonials">Отзывы</a></li>
+            <li><a href="#blog">Блог</a></li>
+            <li><a href="#gallery">Галерея</a></li>
+            <li><a href="#faq">FAQ</a></li>
+            <li><a href="#contact">Контакты</a></li>
+        </ul>
+    </nav>
+
+    <!-- Герой-секция -->
+    <section id="hero">
+        <h1>Ваше будущее начинается здесь</h1>
+        <p>Я — веб-разработчик, создающий минималистичные, функциональные и эстетичные решения для ваших идей.</p>
+        <button class="cta-button" onclick="document.getElementById('about').scrollIntoView({behavior: 'smooth'})">Познакомиться</button>
+    </section>
+
+    <!-- Секция "Обо мне" -->
+    <section id="about">
+        <h2>Обо мне</h2>
+        <p>Меня зовут Иван Иванов, я веб-разработчик с более чем 8 годами опыта. Моя миссия — превращать сложные идеи в простые и элегантные цифровые продукты.</p>
+        <p>Я специализируюсь на создании адаптивных сайтов и приложений, уделяя внимание деталям и производительности. Мой подход сочетает минимализм и функциональность.</p>
+        <p>В свободное время я изучаю новые технологии, участвую в open-source проектах и наслаждаюсь природой.</p>
+        <div class="skills-container">
+            <div class="skill">HTML5 & CSS3</div>
+            <div class="skill">JavaScript & TypeScript</div>
+            <div class="skill">React & Next.js</div>
+            <div class="skill">Node.js & Express</div>
+            <div class="skill">Python & Django</div>
+            <div class="skill">SQL & MongoDB</div>
+            <div class="skill">AWS & Firebase</div>
+            <div class="skill">Docker & Git</div>
+            <div class="skill">UI/UX Design</div>
+            <div class="skill">SEO Optimization</div>
+            <div class="skill">Web Performance</div>
+        </div>
+    </section>
+
+    <!-- Секция "Услуги" -->
+    <section id="services">
+        <h2>Мои услуги</h2>
+        <div class="services-grid">
+            <div class="service">
+                <h3>Веб-разработка</h3>
+                <p>Создание современных сайтов с акцентом на производительность и адаптивность.</p>
+            </div>
+            <div class="service">
+                <h3>Мобильные приложения</h3>
+                <p>Кросс-платформенные решения для iOS и Android с React Native.</p>
+            </div>
+            <div class="service">
+                <h3>UI/UX дизайн</h3>
+                <p>Интуитивные интерфейсы с фокусом на пользовательский опыт.</p>
+            </div>
+            <div class="service">
+                <h3>API интеграции</h3>
+                <p>Создание и подключение API для взаимодействия систем.</p>
+            </div>
+            <div class="service">
+                <h3>Облачные решения</h3>
+                <p>Развертывание и управление приложениями в облаке.</p>
+            </div>
+            <div class="service">
+                <h3>Консультации</h3>
+                <p>Экспертные рекомендации по технологиям и архитектуре.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Секция "Достижения" -->
+    <section id="achievements">
+        <h2>Мои достижения</h2>
+        <ul class="achievements-list">
+            <li>Разработал 30+ проектов для клиентов в 10 странах.</li>
+            <li>Участник хакатона с наградой за лучший UI.</li>
+            <li>Сертификат Google Cloud Professional.</li>
+            <li>Автор 20+ публикаций по веб-разработке.</li>
+            <li>Внёс вклад в 3 крупных open-source проекта.</li>
+            <li>Оптимизировал сайты для скорости загрузки на 200%.</li>
+        </ul>
+    </section>
+
+    <!-- Секция "Проекты" -->
+    <section id="projects">
+        <h2>Мои проекты</h2>
+        <div class="project-grid">
+            <div class="project">
+                <img src="https://via.placeholder.com/400x200?text=Проект+1" alt="Проект 1">
+                <div class="project-content">
+                    <h3>E-Commerce Платформа</h3>
+                    <p>Интернет-магазин с интеграцией платежей и аналитикой.</p>
+                    <a href="#">Посмотреть проект</a>
+                </div>
+            </div>
+            <div class="project">
+                <img src="https://via.placeholder.com/400x200?text=Проект+2" alt="Проект 2">
+                <div class="project-content">
+                    <h3>Социальный Дашборд</h3>
+                    <p>Платформа для аналитики и управления соцсетями.</p>
+                    <a href="#">Посмотреть проект</a>
+                </div>
+            </div>
+            <div class="project">
+                <img src="https://via.placeholder.com/400x200?text=Проект+3" alt="Проект 3">
+                <div class="project-content">
+                    <h3>AI Чат-бот</h3>
+                    <p>Интеллектуальный помощник для бизнеса.</p>
+                    <a href="#">Посмотреть проект</a>
+                </div>
+            </div>
+            <div class="project">
+                <img src="https://via.placeholder.com/400x200?text=Проект+4" alt="Проект 4">
+                <div class="project-content">
+                    <h3>Портфолио Генератор</h3>
+                    <p>Инструмент для создания кастомных портфолио.</p>
+                    <a href="#">Посмотреть проект</a>
+                </div>
+            </div>
+            <div class="project">
+                <img src="https://via.placeholder.com/400x200?text=Проект+5" alt="Проект 5">
+                <div class="project-content">
+                    <h3>Блокчейн Голосование</h3>
+                    <p>Система для безопасных онлайн-выборов.</p>
+                    <a href="#">Посмотреть проект</a>
+                </div>
+            </div>
+            <div class="project">
+                <img src="https://via.placeholder.com/400x200?text=Проект+6" alt="Проект 6">
+                <div class="project-content">
+                    <h3>Фитнес Приложение</h3>
+                    <p>Мобильное app с трекингом тренировок.</p>
+                    <a href="#">Посмотреть проект</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Секция "Отзывы" -->
+    <section id="testimonials">
+        <h2>Отзывы клиентов</h2>
+        <div class="testimonials-grid">
+            <div class="testimonial">
+                <p>"Иван создал для нас потрясающий сайт, идеально подходящий для нашего бренда."</p>
+                <cite>Алексей Петров, CEO</cite>
+            </div>
+            <div class="testimonial">
+                <p>"Работа выполнена быстро и профессионально. Очень доволен!"</p>
+                <cite>Мария Сидорова, Marketing</cite>
+            </div>
+            <div class="testimonial">
+                <p>"Иван — мастер минималистичного дизайна. Рекомендую!"</p>
+                <cite>Дмитрий Иванов, Startup Founder</cite>
+            </div>
+            <div class="testimonial">
+                <p>"Качество и внимание к деталям на высоте."</p>
+                <cite>Елена Кузнецова, Designer</cite>
+            </div>
+        </div>
+    </section>
+
+    <!-- Секция "Блог" -->
+    <section id="blog">
+        <h2>Мой блог</h2>
+        <div class="blog-posts">
+            <div class="blog-post">
+                <h3>Тренды веб-дизайна 2025</h3>
+                <p>Минимализм, micro-animations и доступность. Опубликовано 10 января 2025.</p>
+                <a href="#">Читать далее</a>
+            </div>
+            <div class="blog-post">
+                <h3>React для начинающих</h3>
+                <p>Основы компонентов и хуков. Опубликовано 15 февраля 2025.</p>
+                <a href="#">Читать далее</a>
+            </div>
+            <div class="blog-post">
+                <h3>Оптимизация скорости сайта</h3>
+                <p>Лучшие практики для Core Web Vitals. Опубликовано 20 марта 2025.</p>
+                <a href="#">Читать далее</a>
+            </div>
+            <div class="blog-post">
+                <h3>Создание API с Node.js</h3>
+                <p>REST и GraphQL для масштабируемых систем. Опубликовано 5 апреля 2025.</p>
+                <a href="#">Читать далее</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Секция "Галерея" -->
+    <section id="gallery">
+        <h2>Галерея работ</h2>
+        <div class="gallery-grid">
+            <div class="gallery-item">
+                <img src="https://via.placeholder.com/400x300?text=Work+1" alt="Work 1">
+                <div class="gallery-overlay">Лендинг</div>
+            </div>
+            <div class="gallery-item">
+                <img src="https://via.placeholder.com/400x300?text=Work+2" alt="Work 2">
+                <div class="gallery-overlay">UI/UX Дизайн</div>
+            </div>
+            <div class="gallery-item">
+                <img src="https://via.placeholder.com/400x300?text=Work+3" alt="Work 3">
+                <div class="gallery-overlay">Веб-приложение</div>
+            </div>
+            <div class="gallery-item">
+                <img src="https://via.placeholder.com/400x300?text=Work+4" alt="Work 4">
+                <div class="gallery-overlay">Мобильный дизайн</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Секция "FAQ" -->
+    <section id="faq">
+        <h2>Часто задаваемые вопросы</h2>
+        <div class="faq-list">
+            <div class="faq-item">
+                <h3>Сколько времени занимает разработка?</h3>
+                <p>От 1 недели для лендингов до 2 месяцев для сложных приложений.</p>
+            </div>
+            <div class="faq-item">
+                <h3>Какие технологии вы используете?</h3>
+                <p>React, Node.js, Python, облачные сервисы и другие по вашим задачам.</p>
+            </div>
+            <div class="faq-item">
+                <h3>Есть ли поддержка после запуска?</h3>
+                <p>Да, от 1 месяца до года, включая обновления и багфиксы.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Секция "Контакты" -->
+    <section id="contact">
+        <h2>Связаться со мной</h2>
+        <form class="contact-form">
+            <input type="text" placeholder="Ваше имя" required>
+            <input type="email" placeholder="Ваш email" required>
+            <input type="text" placeholder="Тема сообщения" required>
+            <textarea placeholder="Ваше сообщение" required></textarea>
+            <button type="submit">Отправить</button>
+        </form>
+    </section>
+
+    <!-- Футер -->
+    <footer>
+        <p>&copy; 2025 Иван Иванов. Все права защищены.</p>
+        <div class="social-links">
+            <a href="#">LinkedIn</a>
+            <a href="#">GitHub</a>
+            <a href="#">Twitter</a>
+            <a href="#">Instagram</a>
+        </div>
+    </footer>
+
+    <script>
+        // Плавная прокрутка
+        document.querySelectorAll('nav a').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                e.preventDefault();
+                const targetId = this.getAttribute('href');
+                document.querySelector(targetId).scrollIntoView({
+                    behavior: 'smooth'
+                });
+            });
+        });
+
+        // Навбар при скролле
+        window.addEventListener('scroll', () => {
+            const nav = document.querySelector('nav');
+            if (window.scrollY > 100) {
+                nav.classList.add('scrolled');
+            } else {
+                nav.classList.remove('scrolled');
+            }
+        });
+
+        // Имитация отправки формы
+        document.querySelector('.contact-form').addEventListener('submit', function(e) {
+            e.preventDefault();
+            alert('Сообщение отправлено! (Демо, для реальной отправки нужен backend)');
+            this.reset();
+        });
+
+        // Анимация появления
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                    observer.unobserve(entry.target);
+                }
+            });
+        }, { threshold: 0.1 });
+
+        document.querySelectorAll('.skill, .service, .project, .testimonial, .blog-post, .gallery-item, .faq-item').forEach(item => {
+            item.style.opacity = '0';
+            item.style.transform = 'translateY(20px)';
+            item.style.transition = 'opacity 0.5s ease, transform 0.5s ease';
+            observer.observe(item);
+        });
+
+        const style = document.createElement('style');
+        style.innerHTML = `
+            .visible {
+                opacity: 1 !important;
+                transform: translateY(0) !important;
+            }
+        `;
+        document.head.appendChild(style);
+    </script>
+</body>
+</html>
